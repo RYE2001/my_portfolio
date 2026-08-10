@@ -559,6 +559,7 @@ const App: React.FC = () => {
                   Contact Me
                 </a>
               </div>
+              <p className="mt-8 text-sm text-pink-400 opacity-90">hello sanaa</p>
             </div>
             <div className="hidden lg:block animate-in fade-in zoom-in duration-1000 delay-300">
             
