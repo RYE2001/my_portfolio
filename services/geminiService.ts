@@ -1,7 +1,7 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-const getApiKey = () => (import.meta as any).env?.VITE_GEMINI_API_KEY || '';
+const getApiKey = () => import.meta.env.VITE_GEMINI_API_KEY || '';
 const getAI = () => new GoogleGenAI({ apiKey: getApiKey() });
 
 const SYSTEM_PROMPT = `

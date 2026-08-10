@@ -376,6 +376,7 @@ const App: React.FC = () => {
   const [activeView, setActiveView] = useState<'home' | 'project' | 'experience' | 'success' | 'notfound'>('home');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedExperience, setSelectedExperience] = useState<Experience | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Auto-scroll to top on view change
   useEffect(() => {
@@ -487,14 +488,39 @@ const App: React.FC = () => {
               <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center font-black text-white shadow-xl shadow-blue-600/20">AH</div>
               <span className="font-black text-lg tracking-tight hidden sm:block">Abderrahemane HACHEMANE</span>
             </div>
-            <div className="flex space-x-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
+
+            <div className="hidden sm:flex space-x-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
               <a href="#about" className="hover:text-blue-400 transition-colors">About</a>
               <a href="#projects" className="hover:text-blue-400 transition-colors">Projects</a>
               <a href="#experience" className="hover:text-blue-400 transition-colors">Career</a>
               <a href="#contact" className="hover:text-blue-400 transition-colors">Contact</a>
             </div>
+
+            <button
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="sm:hidden p-2 rounded-md text-slate-300 hover:bg-slate-800/50"
+              aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
+              ) : (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+              )}
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="sm:hidden bg-slate-950/95 border-t border-slate-800">
+            <div className="px-4 py-4 flex flex-col space-y-2">
+              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-3 px-2 rounded-md text-slate-100 hover:bg-slate-900/50">About</a>
+              <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="py-3 px-2 rounded-md text-slate-100 hover:bg-slate-900/50">Projects</a>
+              <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="py-3 px-2 rounded-md text-slate-100 hover:bg-slate-900/50">Career</a>
+              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-3 px-2 rounded-md text-slate-100 hover:bg-slate-900/50">Contact</a>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Hero Section */}
@@ -508,17 +534,17 @@ const App: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="animate-in fade-in slide-in-from-left duration-700">
-              <h1 className="text-6xl lg:text-8xl font-black mb-6 leading-tight tracking-tighter text-white">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black mb-6 leading-tight tracking-tighter text-white">
                 Abderrahmane <br/>
                 <span className="text-blue-600">Hachemane</span>
               </h1>
-              <h2 className="text-2xl lg:text-3xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
                 Automation & Embedded Systems Engineer
               </h2>
               <p className="text-xl text-slate-400 max-w-lg mb-10 leading-relaxed font-light">
                 Industrial control systems, PLCs, embedded firmware & field-ready solutions.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <a href="#biography" className="px-8 py-4 bg-blue-600 hover:bg-blue-700 transition-all rounded-2xl font-bold shadow-2xl shadow-blue-600/30 text-center">
                   Learn More
                 </a>
@@ -543,7 +569,7 @@ const App: React.FC = () => {
           </div>
           <div className="space-y-12 text-slate-300 text-lg font-light leading-relaxed">
             <p className="text-xl text-slate-200">
-              I am a junior engineer at <strong>CevieGroup</strong>, working in automation and embedded systems, mostly around PLC integration, commissioning support, and building tools that make field work smoother. I studied at the <strong>Institute of Electrical and Electronics Engineering (IGEE, ex INELEC)</strong>, and that gave me a solid base in control, embedded firmware, and industrial networks. I like work that connects the lab to the site: reliable hardware, clear diagnostics, and software that is simple to maintain for the teams who run it every day.
+              I am an automation and embedded systems engineer with two years of hands-on experience delivering PLC, SCADA, and firmware projects for industrial sites. At <strong>Cevie Electric & Electronics Engineering</strong>, I focus on practical control logic, commissioning support, and tools that reduce downtime and simplify field maintenance. My education at the <strong>Institute of Electrical and Electronics Engineering (IGEE, ex INELEC)</strong> gave me a strong foundation in control systems, embedded firmware, and industrial communications. I enjoy engineering work that keeps the site operational while making systems easier for technicians to understand.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-5 rounded-2xl border border-slate-800 bg-slate-900/40">
@@ -574,19 +600,22 @@ const App: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-20">
             <h2 className="text-5xl font-black mb-4">Portfolio Projects</h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">Field-deployed automation systems and embedded engineering solutions I've built for critical infrastructure.</p>
+            <p className="text-slate-400 max-w-2xl mx-auto text-lg">Field-deployed automation systems and embedded engineering solutions I've contributed to building.</p>
             <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full mt-8"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PROJECTS.map((p, idx) => (
-              <div 
+              <div
                 key={p.id}
+                role="button"
+                tabIndex={0}
                 onClick={() => handleProjectClick(p.id)}
-                className="group relative bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden hover:border-blue-500/60 transition-all duration-300 cursor-pointer hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1"
-                style={{ animationDelay: `${idx * 50}ms` }}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleProjectClick(p.id); } }}
+                className="group relative bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden hover:border-blue-500/60 transition-all duration-300 cursor-pointer hover:shadow-2xl hover:shadow-blue-500/10 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                style={{ animationDelay: `${idx * 50}ms`, touchAction: 'manipulation' }}
               >
                 {/* Image Container */}
-                <div className="relative h-48 overflow-hidden bg-slate-900">
+                <div className="relative h-56 sm:h-48 overflow-hidden bg-slate-900">
                   <ImageCarousel images={p.images} />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity duration-300"></div>
                   <div className="absolute top-4 right-4 px-3 py-1 bg-blue-600 rounded-lg font-mono text-xs font-bold text-white shadow-lg">
