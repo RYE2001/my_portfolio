@@ -4,4 +4,5 @@
 
 [context.production.environment]
   NODE_ENV = "production"
+  # Ensure Netlify installs devDependencies so Vite is available during build.
   NPM_CONFIG_PRODUCTION = "false"
