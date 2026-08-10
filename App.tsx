@@ -76,6 +76,29 @@ const ProjectDetailView: React.FC<{ project: Project; onBack: () => void }> = ({
               </div>
             </section>
 
+            {/* Key Results */}
+            {project.results && project.results.length > 0 && (
+              <section className="animate-in fade-in slide-in-from-left duration-500 delay-350">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="h-1 w-12 bg-gradient-to-r from-blue-500 to-emerald-500 rounded"></div>
+                  <h2 className="text-2xl font-black text-white">Key Results</h2>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {project.results.map((item, i) => (
+                    <div
+                      key={i}
+                      className="flex gap-4 items-start p-5 bg-slate-900/40 rounded-xl border border-slate-800 hover:border-blue-500/40 transition-all duration-300"
+                    >
+                      <div className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-500/15 flex items-center justify-center mt-0.5">
+                        <span className="text-blue-400 font-bold text-sm">•</span>
+                      </div>
+                      <p className="text-slate-300 leading-relaxed">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Timeline */}
             {project.timeline && project.timeline.length > 0 && (
               <section className="animate-in fade-in slide-in-from-left duration-500 delay-400">
@@ -518,16 +541,30 @@ const App: React.FC = () => {
             <h2 className="text-4xl font-black mb-4">Professional Biography</h2>
             <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
           </div>
-          <div className="space-y-10 text-slate-400 text-xl font-light leading-relaxed">
-            <p>
-              I am a recently graduated Computer Engineer with an M.Sc. from the <strong>Institute of Electrical and Electronics Engineering (IGEE, ex INELEC)</strong>. My approach blends hardware precision with high-level software flexibility.
+          <div className="space-y-12 text-slate-300 text-lg font-light leading-relaxed">
+            <p className="text-xl text-slate-200">
+              I am a junior engineer at <strong>CevieGroup</strong>, working in automation and embedded systems, mostly around PLC integration, commissioning support, and building tools that make field work smoother. I studied at the <strong>Institute of Electrical and Electronics Engineering (IGEE, ex INELEC)</strong>, and that gave me a solid base in control, embedded firmware, and industrial networks. I like work that connects the lab to the site: reliable hardware, clear diagnostics, and software that is simple to maintain for the teams who run it every day.
             </p>
-            <p>
-              Currently at <strong>Ceviegroup</strong>, I focus on redundant <strong>Schneider M580</strong> architectures and <strong>Allen-Bradley</strong> ControlLogix platforms for critical public infrastructure like waste water treatment plants.
-            </p>
-            <p>
-              My passion extends to <strong>embedded development</strong>, specifically <strong>STM32</strong> firmware and <strong>LVGL</strong> graphics, ensuring that industrial systems are as intuitive as they are stable.
-            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-5 rounded-2xl border border-slate-800 bg-slate-900/40">
+                <div className="text-xs font-bold uppercase tracking-widest text-blue-500 mb-2">Industrial Automation</div>
+                <p>
+                  Industrial automation focused on reliable control, clear monitoring, and systems that are easy to operate.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl border border-slate-800 bg-slate-900/40">
+                <div className="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Embedded Systems</div>
+                <p>
+                  Embedded software and user interfaces built for stability, clarity, and long-term maintainability.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl border border-slate-800 bg-slate-900/40 sm:col-span-2">
+                <div className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Engineering Mindset</div>
+                <p>
+                  I design for real-world deployment: careful testing, solid diagnostics, and documentation that supports the teams on site.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

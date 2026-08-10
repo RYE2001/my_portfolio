@@ -37,6 +37,11 @@ export const PROJECTS: Project[] = [
       'Implementing complex sequencing for filtration, pumping, and chemical dosing while ensuring high availability and fault tolerance.',
     outcome:
       'Delivered a stable, redundant automation system ensuring continuous wastewater treatment for the Adrar region.',
+    results: [
+      'Implemented redundant M580 hot-standby architecture with Modbus TCP I/O.',
+      'Validated high-availability sequences for filtration, pumping, and dosing.',
+      'Achieved stable continuous operation during commissioning.'
+    ],
     timeline: [
       { date: '2024-01', title: 'Specification & Architecture', description: 'Defined redundant M580 hot-standby architecture and network I/O layout.' },
       { date: '2024-04', title: 'Configuration & Programming', description: 'Implemented Control Expert programs, redundancy handover logic, and Modbus TCP integration.' },
@@ -67,6 +72,11 @@ export const PROJECTS: Project[] = [
       'Achieving fast, deterministic response to sudden pressure surges in a critical national water infrastructure.',
     outcome:
       'Successfully reduced surge-related risks and improved operational safety at one of Algeria’s most important dams.',
+    results: [
+      'Built fast-cycle PLC routines to mitigate water hammer events.',
+      'Validated performance under controlled surge scenarios.',
+      'Improved operational safety for high-capacity pipelines.',
+    ],
     timeline: [
       { date: '2023-05', title: 'Design & Modelling', description: 'Modelled pipeline transient response and sized arrestor systems.' },
       { date: '2023-10', title: 'PLC Development', description: 'Implemented fast-cycle PLC routines and protection interlocks.' },
@@ -81,7 +91,7 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    id: '2',
+    id: 'udp-discovery-tool',
     title: 'UDP-Based Network Discovery Tool',
     category: 'Embedded Software',
     description:
@@ -94,6 +104,11 @@ export const PROJECTS: Project[] = [
       'Ensuring reliable device discovery in noisy or high-traffic industrial network environments.',
     outcome:
       'Streamlined commissioning and maintenance workflows by eliminating manual IP scanning for field engineers.',
+    results: [
+      'Automated device discovery via UDP broadcast to reduce manual setup time.',
+      'Added retries and timeouts to improve reliability in noisy networks.',
+      'Packaged the tool as a desktop utility for field engineers.',
+    ],
     timeline: [
       { date: '2022-11', title: 'Prototype', description: 'Built a UDP broadcast listener and simple GUI for results.' },
       { date: '2023-03', title: 'Robustness', description: 'Added retries, timeouts, and support for vendor-specific discovery packets.' },
@@ -108,7 +123,7 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    id: '3',
+    id: 'embedded-system-simulation',
     title: 'Multi-Node Embedded System Simulation',
     category: 'Systems Modeling',
     description:
@@ -121,6 +136,11 @@ export const PROJECTS: Project[] = [
       'Synchronizing multiple virtual nodes to accurately reflect timing constraints and physical interactions.',
     outcome:
       'Enabled extensive validation of control logic without the need for costly physical prototypes.',
+    results: [
+      'Created a multi-node Renode model to emulate distributed hardware behavior.',
+      'Integrated simulation into CI for automated regression checks.',
+      'Validated timing-sensitive features before hardware availability.',
+    ],
     timeline: [
       { date: '2023-02', title: 'Model Setup', description: 'Created virtual nodes and mapped IO to simulated hardware.' },
       { date: '2023-06', title: 'Integration', description: 'Connected Renode models to CI for automated regression.' },
@@ -135,7 +155,7 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    id: '4',
+    id: 'battery-health-estimator',
     title: 'Battery Health & Life Estimator',
     category: 'Hardware / IoT',
     description:
@@ -148,6 +168,11 @@ export const PROJECTS: Project[] = [
       'Designing accurate analog measurement circuitry for small voltage variations under different load conditions.',
     outcome:
       'Produced a low-cost diagnostic device suitable for both consumer and light industrial battery monitoring.',
+    results: [
+      'Designed analog sensing circuitry for small voltage variations.',
+      'Collected datasets across varying loads to validate accuracy.',
+      'Improved robustness to noisy measurement environments.',
+    ],
     timeline: [
       { date: '2022-07', title: 'Prototype', description: 'Built the first PCB and calibrated sensing amplifiers.' },
       { date: '2022-10', title: 'Testing', description: 'Collected datasets and validated the estimator under varying loads.' },
@@ -176,6 +201,11 @@ export const PROJECTS: Project[] = [
       'The VFD had not been operational for 13 years. Required systematic troubleshooting to identify failed components, electrical issues, and parameter misconfigurations. Critical to safely restore high-voltage medium-voltage drive operation.',
     outcome:
       'Successfully restored the drive to full operational status with proper parameter settings and comprehensive testing. Drive now performs reliably for industrial motor control applications with documented commissioning procedures.',
+    results: [
+      'Restored MV VFD operation after extended inactivity.',
+      'Completed parameter configuration and full-load commissioning.',
+      'Documented procedures for future maintenance and compliance.',
+    ],
     timeline: [
       { date: '2024-Q1', title: 'Initial Diagnostics', description: 'Visual inspection, power checks, and fault code analysis to identify failed components.' },
       { date: '2024-Q2', title: 'Component Testing & Repair', description: 'Tested isolation with megohmmeters, replaced faulty capacitors, verified power electronics health.' },

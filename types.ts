@@ -11,6 +11,7 @@ export interface Project {
   youtubeVideos?: string[]; // Array of YouTube video IDs
   challenges: string;
   outcome: string;
+  results?: string[];
   timeline?: { date: string; title?: string; description?: string }[];
   lessons?: string[];
   artifacts?: { label: string; url: string }[];
