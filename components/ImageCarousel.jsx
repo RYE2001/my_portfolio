@@ -25,22 +25,22 @@ export default function ImageCarousel({ images, className = "relative w-full h-5
         successful++;
         completed++;
         if (completed === images.length && mounted) {
-          setValidImages(successful > 0 ? validated : images);
+          setValidImages(successful > 0 ? validated : []);
         }
       };
       img.onerror = () => {
         completed++;
         if (completed === images.length && mounted) {
-          setValidImages(successful > 0 ? validated : images);
+          setValidImages(successful > 0 ? validated : []);
         }
       };
       img.src = src;
     });
 
-    // Fallback timeout - set all images if validation takes too long
+    // Fallback timeout - set validated images if validation takes too long
     const timeout = setTimeout(() => {
       if (mounted) {
-        setValidImages(successful > 0 ? validated : images);
+        setValidImages(successful > 0 ? validated : []);
       }
     }, 1500);
 

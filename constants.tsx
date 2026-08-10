@@ -23,18 +23,36 @@ const getProjectImages = (folderName: string): string[] => {
   ];
 };
 
+// Helper to get project videos from folders
+const getProjectVideos = (folderName: string): string[] => {
+  // Support up to 10 videos per project named 1.mp4 through 10.mp4
+  return [
+    `/videos/${folderName}/1.mp4`,
+    `/videos/${folderName}/2.mp4`,
+    `/videos/${folderName}/3.mp4`,
+    `/videos/${folderName}/4.mp4`,
+    `/videos/${folderName}/5.mp4`,
+    `/videos/${folderName}/6.mp4`,
+    `/videos/${folderName}/7.mp4`,
+    `/videos/${folderName}/8.mp4`,
+    `/videos/${folderName}/9.mp4`,
+    `/videos/${folderName}/10.mp4`,
+  ].filter((path) => path !== '');
+};
+
 export const PROJECTS: Project[] = [
   {
     id: 'adrar-wastewater-schneider',
-    title: 'Adrar\'s Wastewater Treatment Plant Programming Using Schneider M580',
+    title: 'Wastewater Treatment Plant Programming Using Schneider M580 in Adrar, Algeria',
     category: 'Process Control',
     description:
       'Designed and programmed a redundant Schneider M580 PLC architecture for a large-scale wastewater treatment plant in Adrar.',
-    technologies: ['Schneider M580', 'Control Expert', 'Modbus TCP', 'Hot-Standby'],
+    technologies: ['Schneider M580 PLC', 'Control Expert', 'Modbus TCP', 'Hot-Standby', 'remote I/O integration'],
     images: getProjectImages('adrar-wastewater-schneider-m580'),
-    youtubeVideos: ['dQw4w9WgXcQ', 'jNQXAC9IVRw'],
-    challenges:
-      'Implementing complex sequencing for filtration, pumping, and chemical dosing while ensuring high availability and fault tolerance.',
+    localVideos: getProjectVideos('adrar-wastewater-schneider-m580'),
+    challenges: [
+      'Implementing the logic for pre-treatment processes due to differences in equipment control logic.', 'Managing multiple pumps in duty/standby configurations required implementing runtime-based rotation so that operating hours were distributed evenly and no single pump was continuously prioritized.','Oxygen Control & PID Regulation.','Designing reliable communication and parameter mapping between the PLC, HMI, VFDs, sensors, and remote I/O while handling scaling, data types, and equipment feedback.'
+    ],
     outcome:
       'Delivered a stable, redundant automation system ensuring continuous wastewater treatment for the Adrar region.',
     results: [
@@ -43,14 +61,16 @@ export const PROJECTS: Project[] = [
       'Achieved stable continuous operation during commissioning.'
     ],
     timeline: [
-      { date: '2024-01', title: 'Specification & Architecture', description: 'Defined redundant M580 hot-standby architecture and network I/O layout.' },
-      { date: '2024-04', title: 'Configuration & Programming', description: 'Implemented Control Expert programs, redundancy handover logic, and Modbus TCP integration.' },
-      { date: '2024-09', title: 'Commissioning', description: 'Field commissioning, acceptance tests, and operator training.' }
+      { date: '2025-09', title: 'Specification & Architecture', description: 'Defined redundant M580 hot-standby architecture and network I/O layout.' },
+      { date: '2025-10', title: 'Configuration & Programming', description: 'Implemented Control Expert programs, redundancy handover logic, and Modbus TCP integration.' },
+      { date: '2026-07', title: 'Commissioning phase 1', description: 'Field commissioning, acceptance tests, for the first phase.' },
+      { date: '2026-09', title: 'Commissioning phase 2 ', description: 'Field commissioning, acceptance tests, and operator training for the second phase.' }
     ],
     lessons: [
       'Plan for failure modes early and simulate handover scenarios in the lab.',
-      'Keep HMI screens minimal and focused for on-site operators.',
-      'Automate acceptance test scripts to speed up commissioning.'
+      'Understand the process before writing the code.',
+      'Real-world processes are rarely as simple as the functional description.',
+      'Runtime balancing, duty/standby management, fault detection, and recovery are not secondary features. They directly affect the availability and lifetime of the physical equipment.'
     ],
     artifacts: [
       { label: 'Technical Report (PDF)', url: '/artifacts/5-m580-report.pdf' },
@@ -66,10 +86,11 @@ export const PROJECTS: Project[] = [
       'Developed PLC control logic for a water hammer arrestor system at the Beni Haroun dam to protect high-capacity pipelines.',
     technologies: ['Studio 5000', 'ControlLogix', 'Micro850', 'HMI Design'],
     images: getProjectImages('beniharoune-dam-controllogix-l73'),
-    localVideo: '/videos/beniharoune-dam-controllogix-l73/demo.mp4',
-    youtubeVideos: ['dQw4w9WgXcQ', 'jNQXAC9IVRw'],
-    challenges:
-      'Achieving fast, deterministic response to sudden pressure surges in a critical national water infrastructure.',
+    localVideos: getProjectVideos('beniharoune-dam-controllogix-l73'),
+    youtubeVideos: [],
+    challenges: [
+      'Achieving fast, deterministic response to sudden pressure surges in a critical national water infrastructure.'
+    ],
     outcome:
       'Successfully reduced surge-related risks and improved operational safety at one of Algeria’s most important dams.',
     results: [
@@ -98,10 +119,11 @@ export const PROJECTS: Project[] = [
       'Designed a desktop application to automatically discover embedded devices on a local network using UDP broadcast communication.',
     technologies: ['C++', 'UDP/IP', 'Networking', 'Desktop GUI'],
     images: getProjectImages('udp-discovery'),
-    localVideo: '/videos/udp-discovery/demo.mp4',
+    localVideos: getProjectVideos('udp-discovery'),
     youtubeVideos: ['dQw4w9WgXcQ'],
-    challenges:
-      'Ensuring reliable device discovery in noisy or high-traffic industrial network environments.',
+    challenges: [
+      'Ensuring reliable device discovery in noisy or high-traffic industrial network environments.'
+    ],
     outcome:
       'Streamlined commissioning and maintenance workflows by eliminating manual IP scanning for field engineers.',
     results: [
@@ -130,10 +152,11 @@ export const PROJECTS: Project[] = [
       'Built a multi-node embedded system simulation using Renode to model distributed hardware behavior and sensor data.',
     technologies: ['Renode', 'FPGA', 'Python', 'Simulation'],
     images: getProjectImages('embedded-simulation'),
-    localVideo: '/videos/embedded-simulation/demo.mp4',
+    localVideos: getProjectVideos('embedded-simulation'),
     youtubeVideos: ['dQw4w9WgXcQ', 'jNQXAC9IVRw', '9bZkp7q19f0'],
-    challenges:
-      'Synchronizing multiple virtual nodes to accurately reflect timing constraints and physical interactions.',
+    challenges: [
+      'Synchronizing multiple virtual nodes to accurately reflect timing constraints and physical interactions.'
+    ],
     outcome:
       'Enabled extensive validation of control logic without the need for costly physical prototypes.',
     results: [
@@ -162,10 +185,11 @@ export const PROJECTS: Project[] = [
       'Developed an Arduino-based tool to estimate remaining battery life and health using real-time discharge measurements.',
     technologies: ['Arduino', 'Embedded C', 'Analog Sensing'],
     images: getProjectImages('battery-health'),
-    localVideo: '/videos/battery-health/demo.mp4',
+    localVideos: getProjectVideos('battery-health'),
     youtubeVideos: ['dQw4w9WgXcQ', 'jNQXAC9IVRw'],
-    challenges:
-      'Designing accurate analog measurement circuitry for small voltage variations under different load conditions.',
+    challenges: [
+      'Designing accurate analog measurement circuitry for small voltage variations under different load conditions.'
+    ],
     outcome:
       'Produced a low-cost diagnostic device suitable for both consumer and light industrial battery monitoring.',
     results: [
@@ -194,11 +218,13 @@ export const PROJECTS: Project[] = [
       'Diagnosed and restored a non-operational Siemens Sinamics GM 150 MV VFD after 13 years of inactivity, completed comprehensive commissioning and parameter optimization.',
     technologies: ['Siemens Sinamics', 'STARTER Software', 'Drive Commissioning', 'Parameter Tuning'],
     images: getProjectImages('siemens-sinamics-gm150-vfd'),
-    localVideo: '/videos/siemens-sinamics-gm150-vfd/demo.mp4',
+    localVideos: getProjectVideos('siemens-sinamics-gm150-vfd'),
     videoTitle: '🎬 Tabalout\'s Dam',
     youtubeVideos: [],
-    challenges:
-      'The VFD had not been operational for 13 years. Required systematic troubleshooting to identify failed components, electrical issues, and parameter misconfigurations. Critical to safely restore high-voltage medium-voltage drive operation.',
+    challenges: [
+      'The VFD had not been operational for 13 years, requiring systematic troubleshooting to identify failed components and electrical issues.',
+      'Addressing parameter misconfigurations and safely restoring medium-voltage drive operation under strict safety protocols.'
+    ],
     outcome:
       'Successfully restored the drive to full operational status with proper parameter settings and comprehensive testing. Drive now performs reliably for industrial motor control applications with documented commissioning procedures.',
     results: [

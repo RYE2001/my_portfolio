@@ -9,6 +9,9 @@ import { Project, Experience } from './types';
 // --- Views ---
 
 const ProjectDetailView: React.FC<{ project: Project; onBack: () => void }> = ({ project, onBack }) => {
+  const [showAllChallenges, setShowAllChallenges] = useState(false);
+  const CHALLENGE_PREVIEW_LIMIT = 3;
+
   return (
     <div className="min-h-screen bg-slate-950 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
       <nav className="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
@@ -42,17 +45,7 @@ const ProjectDetailView: React.FC<{ project: Project; onBack: () => void }> = ({
             </section>
 
             {/* Videos */}
-            {(project.localVideo || project.youtubeVideos?.length > 0) && (
-              <section className="animate-in fade-in slide-in-from-left duration-500 delay-150">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="h-1 w-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded"></div>
-                  <h2 className="text-2xl font-black text-white">Videos</h2>
-                </div>
-                <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all duration-300">
-                  <VideoPlayer localVideo={project.localVideo} youtubeVideos={project.youtubeVideos} videoTitle={project.videoTitle} />
-                </div>
-              </section>
-            )}
+            <VideoPlayer localVideos={project.localVideos || []} youtubeVideos={project.youtubeVideos} videoTitle={project.videoTitle} />
 
             {/* Challenges */}
             <section className="animate-in fade-in slide-in-from-left duration-500 delay-200">
@@ -61,7 +54,21 @@ const ProjectDetailView: React.FC<{ project: Project; onBack: () => void }> = ({
                 <h2 className="text-2xl font-black text-white">Technical Challenges</h2>
               </div>
               <div className="bg-slate-900/40 p-8 rounded-2xl border border-slate-800 hover:border-slate-700 transition-all duration-300">
-                <p className="text-slate-300 leading-relaxed">{project.challenges}</p>
+                <ul className="list-disc pl-6 space-y-2">
+                  {(showAllChallenges ? project.challenges : project.challenges.slice(0, CHALLENGE_PREVIEW_LIMIT)).map((c, i) => (
+                    <li key={i} className="text-slate-300 leading-relaxed">{c}</li>
+                  ))}
+                </ul>
+                {project.challenges.length > CHALLENGE_PREVIEW_LIMIT && (
+                  <div className="mt-4">
+                    <button
+                      onClick={() => setShowAllChallenges(s => !s)}
+                      className="text-sm font-bold text-blue-400 hover:underline"
+                    >
+                      {showAllChallenges ? 'Show less' : `Show all (${project.challenges.length})`}
+                    </button>
+                  </div>
+                )}
               </div>
             </section>
 

@@ -6,10 +6,10 @@ export interface Project {
   description: string;
   technologies: string[];
   images: string[];
-  localVideo?: string; // Path to local MP4 video
+  localVideos?: string[]; // Paths to local MP4 videos
   videoTitle?: string; // Custom title for the video section
   youtubeVideos?: string[]; // Array of YouTube video IDs
-  challenges: string;
+  challenges: string[];
   outcome: string;
   results?: string[];
   timeline?: { date: string; title?: string; description?: string }[];

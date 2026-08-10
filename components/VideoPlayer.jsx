@@ -1,11 +1,63 @@
 import { useEffect, useState } from "react";
 
-export default function VideoPlayer({ localVideo, youtubeVideos = [], videoTitle = "Demo Video" }) {
-  const hasLocalVideo = !!localVideo;
+export default function VideoPlayer({ localVideos = [], youtubeVideos = [], videoTitle = "Demo Video" }) {
+  const [validatedLocalVideos, setValidatedLocalVideos] = useState([]);
+  const hasLocalVideo = Array.isArray(validatedLocalVideos) && validatedLocalVideos.length > 0;
   const hasYoutubeVideos = youtubeVideos.length > 0;
   const initialTab = hasLocalVideo ? "local" : "youtube";
   const [activeTab, setActiveTab] = useState(initialTab); // "local" or "youtube"
   const [selectedYoutubeIndex, setSelectedYoutubeIndex] = useState(0);
+  const [selectedLocalIndex, setSelectedLocalIndex] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    const validateVideo = async (videoUrl) => {
+      const verifyResponse = (res) => {
+        const contentType = res.headers.get("content-type") || "";
+        return res.ok && contentType.includes("video");
+      };
+
+      try {
+        const res = await fetch(videoUrl, { method: "HEAD" });
+        if (verifyResponse(res)) return true;
+      } catch (error) {
+        // Fallback to a partial GET if HEAD is unsupported or unavailable
+      }
+
+      try {
+        const res = await fetch(videoUrl, {
+          method: "GET",
+          headers: { Range: "bytes=0-0" },
+        });
+        return verifyResponse(res);
+      } catch (error) {
+        return false;
+      }
+    };
+
+    const runValidation = async () => {
+      const results = await Promise.all(
+        localVideos.map(async (video) => {
+          const valid = await validateVideo(video);
+          return valid ? video : null;
+        })
+      );
+
+      if (!active) return;
+      setValidatedLocalVideos(results.filter((item) => item));
+    };
+
+    if (localVideos.length > 0) {
+      runValidation();
+    } else {
+      setValidatedLocalVideos([]);
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [localVideos]);
 
   useEffect(() => {
     if (hasLocalVideo && hasYoutubeVideos) return;
@@ -17,6 +69,12 @@ export default function VideoPlayer({ localVideo, youtubeVideos = [], videoTitle
     if (!hasYoutubeVideos) return;
     if (selectedYoutubeIndex >= youtubeVideos.length) setSelectedYoutubeIndex(0);
   }, [hasYoutubeVideos, selectedYoutubeIndex, youtubeVideos.length]);
+
+  useEffect(() => {
+    if (selectedLocalIndex >= validatedLocalVideos.length) {
+      setSelectedLocalIndex(0);
+    }
+  }, [validatedLocalVideos.length, selectedLocalIndex]);
 
   if (!hasLocalVideo && !hasYoutubeVideos) {
     return null;
@@ -62,16 +120,42 @@ export default function VideoPlayer({ localVideo, youtubeVideos = [], videoTitle
       {hasLocalVideo && activeTab === "local" && (
         <div className="space-y-2">
           <video
-            src={localVideo}
+            src={validatedLocalVideos[selectedLocalIndex]}
             controls
             autoPlay
             loop
             muted
             className="w-full rounded-lg bg-slate-900 shadow-lg"
-            poster={localVideo.replace(".mp4", "-poster.jpg")}
+            poster={validatedLocalVideos[selectedLocalIndex].replace(".mp4", "-poster.jpg")}
           >
             Your browser does not support the video tag.
           </video>
+          {validatedLocalVideos.length > 1 && (
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {validatedLocalVideos.map((vid, idx) => (
+                <button
+                  key={vid}
+                  onClick={() => setSelectedLocalIndex(idx)}
+                  className={`relative flex-shrink-0 rounded-md overflow-hidden transition-all ${
+                    idx === selectedLocalIndex ? "ring-2 ring-blue-400 scale-105" : "ring-1 ring-slate-600 opacity-70 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={vid.replace(/\.mp4$/, "-thumb.jpg")}
+                    alt={`Local video ${idx + 1}`}
+                    className="w-28 h-16 object-cover"
+                    onError={(e) => {
+                      e.target.src =
+                        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Crect fill='%23404040' width='120' height='90'/%3E%3Cpath fill='%23fff' d='M50 30v30l20-15z'/%3E%3C/svg%3E";
+                    }}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 hover:opacity-100 transition-opacity">
+                    <span className="text-white text-xs font-medium">{idx + 1}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
           <p className="text-xs text-slate-500">{videoTitle}</p>
         </div>
       )}

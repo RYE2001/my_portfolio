@@ -66,7 +66,7 @@ const template = `
   images: getProjectImages('${projectName}'),
   
   // Optional - add demo videos
-  localVideo: '/videos/${projectName}/demo.mp4',
+  localVideos: getProjectVideos('${projectName}'),
   youtubeVideos: ['VIDEO_ID_1', 'VIDEO_ID_2'],
   
   challenges: 'What was the main challenge you faced?',
