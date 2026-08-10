@@ -12,47 +12,49 @@ export default function VideoPlayer({ localVideos = [], youtubeVideos = [], vide
   useEffect(() => {
     let active = true;
 
-    const validateVideo = async (videoUrl) => {
-      const verifyResponse = (res) => {
-        const contentType = res.headers.get("content-type") || "";
-        return res.ok && contentType.includes("video");
-      };
+    const validateVideo = (videoUrl) => {
+      return new Promise((resolve) => {
+        const video = document.createElement('video');
+        let finished = false;
 
-      try {
-        const res = await fetch(videoUrl, { method: "HEAD" });
-        if (verifyResponse(res)) return true;
-      } catch (error) {
-        // Fallback to a partial GET if HEAD is unsupported or unavailable
-      }
+        const cleanup = () => {
+          video.onloadedmetadata = null;
+          video.onerror = null;
+          video.src = '';
+        };
 
-      try {
-        const res = await fetch(videoUrl, {
-          method: "GET",
-          headers: { Range: "bytes=0-0" },
-        });
-        return verifyResponse(res);
-      } catch (error) {
-        return false;
-      }
+        const markDone = (valid) => {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          resolve(valid ? videoUrl : null);
+        };
+
+        video.preload = 'metadata';
+        video.onloadedmetadata = () => markDone(true);
+        video.onerror = () => markDone(false);
+        video.src = videoUrl;
+
+        // Fallback in case the browser does not resolve quickly
+        setTimeout(() => {
+          markDone(false);
+        }, 3000);
+      });
     };
 
     const runValidation = async () => {
-      const results = await Promise.all(
-        localVideos.map(async (video) => {
-          const valid = await validateVideo(video);
-          return valid ? video : null;
-        })
-      );
+      const candidates = Array.isArray(localVideos) ? localVideos.filter(Boolean) : [];
+      if (candidates.length === 0) {
+        setValidatedLocalVideos([]);
+        return;
+      }
 
+      const results = await Promise.all(candidates.map((video) => validateVideo(video)));
       if (!active) return;
       setValidatedLocalVideos(results.filter((item) => item));
     };
 
-    if (localVideos.length > 0) {
-      runValidation();
-    } else {
-      setValidatedLocalVideos([]);
-    }
+    runValidation();
 
     return () => {
       active = false;
