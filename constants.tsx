@@ -250,6 +250,42 @@ export const PROJECTS: Project[] = [
       { label: 'Commissioning Report', url: '/artifacts/sinamics-gm150-commissioning.pdf' },
       { label: 'Parameter Configuration Guide', url: '/artifacts/sinamics-gm150-parameters.pdf' }
     ]
+  },
+  {
+    id: 'softstarters-hmi-lvgl',
+    title: 'softstarters HMI Development with LVGL',
+    category: 'software / Embedded Systems / screens',
+    description:
+      'Developed a graphical HMI for industrial CeStarter (cevie softstarter) using the LVGL library, enabling operators to monitor and control the equipment with intuitive visualizations.',
+    technologies: ['STM32', 'LVGL', 'Embedded C', 'Industrial HMI Design'],
+    images: getProjectImages('softstarters-hmi-lvgl'),
+    localVideos: getProjectVideos('softstarters-hmi-lvgl'),
+    youtubeVideos: [],
+    challenges: [
+      'Designing a responsive and intuitive interface for industrial operators with limited memory space and limited resolution.',
+      'Optimizing graphical performance on resource-constrained embedded hardware.' 
+      
+    ],
+    outcome:
+      'Created a clear monitoring view that helps operators understand system behavior and prioritize maintenance actions based on data trends.',
+    results: [
+      'Implemented a responsive HMI with LVGL on STM32 hardware.',
+      'Developed real-time data visualization for softstarter parameters and status.',
+      'Optimized memory usage and graphical performance for embedded deployment.'
+    ],
+    // timeline: [
+    //   { date: '2025-01', title: 'Requirements & Data Collection', description: 'Defined KPIs and collected sample industrial datasets for the prototype.' },
+    //   { date: '2024-05', title: 'Modeling & Dashboard', description: 'Developed anomaly detection logic and a user-friendly visualization layer.' },
+    //   { date: '2024-09', title: 'Validation', description: 'Tested the dashboard against real operational scenarios and refined alert logic.' }
+    // ],
+    lessons: [
+      'Prioritize user experience and clarity in industrial HMIs to reduce operator errors.',
+      'Optimize graphical assets and memory usage for embedded systems with limited resources.',
+      'Use LVGL features effectively to create responsive and visually appealing interfaces.'
+    ],
+    artifacts: [
+      { label: 'Project Overview', url: '/artifacts/softstarters-hmi-lvgl-overview.pdf' }
+    ]
   }
 ];
 
